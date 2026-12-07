@@ -21,6 +21,7 @@
   <div class="wrap">
     <a href="#intro">Intro</a>
     <a href="#research">Research Highlights</a>
+    <a href="#projects">Projects</a>
     <a href="#education">Education</a>
     <a href="#skills">Skills</a>
     <a href="#publications">Publications</a>
@@ -112,6 +113,37 @@
     </article>
 
     <article class="project">
+      <div class="thumb">UNI</div>
+      <div>
+        <h3>Universal Brain-Signal Foundation Model (EEG, iEEG, Wearables)</h3>
+        <p>Architecture design and reference implementation of one compact model for EEG and related signals
+          (iEEG, EOG, EMG, ECG, respiration, PPG) that works on any device, from clinical 128-channel caps to
+          4-channel earbuds. It handles any channel count, montage, reference and sampling rate, and comes in
+          three sizes (2.2M, 7.4M and 27.6M parameters) from a single training run; the smallest is meant to
+          run in real time on a phone.</p>
+        <ul class="details">
+          <li><strong>Tokeniser:</strong> 1-second patches per channel, embedded from waveform and spectrum plus
+            3D electrode position, reference and signal type. Channel names are never used.</li>
+          <li><strong>Channel aggregator:</strong> attention pooling maps any channel set onto 16 brain regions and
+            4 body-signal slots. Missing or bad channels have exactly zero effect, and per-region coverage is reported.</li>
+          <li><strong>Backbone:</strong> causal hybrid of state-space (Mamba-2 style) layers and windowed attention,
+            streaming one patch per second, with elastic width: the small models are slices of the large one.</li>
+          <li><strong>Pretraining:</strong> self-supervised teacher–student. The teacher sees the clean recording;
+            the student sees it through a simulated setup (different references, earbud views, blink and muscle
+            artifacts, line noise, dropped packets) and predicts the teacher's view.</li>
+          <li><strong>Task layer:</strong> small heads (sleep staging, seizure detection), normalisation against each
+            user's own unlabelled data, calibrated confidence and an abstain option.</li>
+          <li><strong>Validation:</strong> 20 PyTorch tests confirm channel-order invariance, zero effect of missing
+            channels, exact streaming/batch equivalence and exact re-referencing. A synthetic-EEG study found and fixed
+            five design flaws (including representation collapse and subject-identity shortcuts) before any GPU time.
+            A design spec maps 35 known EEG training pitfalls to the part of the system that handles each.</li>
+        </ul>
+        <p class="meta muted">Status: architecture and pipeline complete; pretraining on public datasets and
+          evaluation on a held-out earbud device are next. Tools: PyTorch, NumPy, scikit-learn, Kaggle GPUs.</p>
+      </div>
+    </article>
+
+    <article class="project">
       <div class="thumb">EAR</div>
       <div>
         <h3>In-Ear EEG System &amp; Real-Time Pipeline</h3>
@@ -140,6 +172,55 @@
           time-frequency features, and deep learning classifiers.</p>
       </div>
     </article>
+
+    <article class="project">
+      <div class="thumb">ZZZ</div>
+      <div>
+        <h3>Ear-EEG Sleep Staging for Cross-User Generalization</h3>
+        <p>CNN-LSTM models on EESM19/EESM23 (in-ear and scalp EEG, PSG, actigraphy), with autoencoder-based
+          domain adaptation for subject-invariant features.</p>
+      </div>
+    </article>
+  </section>
+
+  <!-- ===================== OTHER PROJECTS ===================== -->
+  <section id="projects">
+    <h2>Other Projects</h2>
+    <div class="row">
+      <span class="date">Present</span>
+      <div><strong>ADHD Attention Monitoring</strong><br>
+        <span class="muted">Attention-monitoring algorithm from EEG using theta/beta ratios, alpha variability and gamma microbursts, with real-time inference served to mobile and web apps (FastAPI).</span></div>
+    </div>
+    <div class="row">
+      <span class="date">Mar – Jun 2024</span>
+      <div><strong>Glaucoma Detection, Hybrid CNN</strong><br>
+        <span class="muted">InceptionV3 + 3D ResNet fusion over 5,000+ OCT volumes and fundus images.</span></div>
+    </div>
+    <div class="row">
+      <span class="date">Jun – Jul 2024</span>
+      <div><strong>Real-Time Facial Emotion Recognition</strong> (89% accuracy)<br>
+        <span class="muted">VGG-16 with OpenCV inference at 30 FPS.</span></div>
+    </div>
+    <div class="row">
+      <span class="date">Nov 2023 – Feb 2024</span>
+      <div><strong>FlowPic Network Traffic Classification</strong> (94% F1)<br>
+        <span class="muted">ResNet-50 on time-series-to-image representations to classify VPN, streaming and IoT traffic.</span></div>
+    </div>
+    <div class="row">
+      <span class="date">Sep 2022 – Jul 2023</span>
+      <div><strong>HVDC Transmission Prototype</strong> (BE final year)<br>
+        <span class="muted">Simulated and built a hardware DC transmission prototype with rectifier and inverter stages.</span></div>
+    </div>
+    <div class="row">
+      <span class="date">Sep 2022 – Feb 2023</span>
+      <div><strong>CubeSat Satellite Design Workshop</strong><br>
+        <span class="muted">Designed a 10&nbsp;cm³ satellite prototype.</span></div>
+    </div>
+    <div class="row">
+      <span class="date">Mar 2022</span>
+      <div><strong>IEEE Robotics Workshop</strong><br>
+        <span class="muted">Built a Wi-Fi-controlled Arduino car.</span></div>
+    </div>
   </section>
 
   <!-- ===================== EDUCATION ===================== -->
@@ -173,6 +254,8 @@
     <ol class="pubs">
       <li><strong>Two manuscripts on sleep staging from simultaneous EEG-fMRI</strong><br>
         <em>In preparation</em></li>
+      <li><strong>Glaucoma Detection using Deep Learning</strong><br>
+        <em>Manuscript in preparation</em></li>
     </ol>
   </section>
 
