@@ -4,7 +4,7 @@ Plain HTML + CSS, no build step. Open `index.html` in a browser to preview.
 
 ## Fill in
 - Yellow-highlighted parts are placeholders: replace the text, then remove `class="todo"`.
-- Add `photo.jpg` (square, ~500px) and `cv.pdf` to this folder.
+- Add `photo.png` (square, ~500px) and `cv.pdf` to this folder.
 - Project thumbnails: replace `<div class="thumb">EEG</div>` with `<div class="thumb"><img src="images/x.png"></div>`.
 
 ## Publish free on GitHub Pages (URL: https://abdullahshahbaz1.github.io)
